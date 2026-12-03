@@ -1,0 +1,63 @@
+---
+// Fuente de public/og-image.png (1200x630). No es una ruta del sitio.
+// Para regenerar: copiar a src/pages/og-gen.astro, `npm run build`, `npx astro preview`,
+// capturar http://localhost:4321/og-gen/ a 1200x630 y borrar la página temporal.
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { siWhatsapp, siInstagram, siMessenger, siTiktok, siTelegram } from "simple-icons";
+
+const tiles = [
+  { path: siWhatsapp.path, bg: "#25D366" },
+  { path: siInstagram.path, bg: "linear-gradient(45deg,#FEDA75 0%,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5 100%)" },
+  { path: siMessenger.path, bg: "linear-gradient(135deg,#00B2FF,#006AFF 55%,#A334FA)" },
+  { path: siTiktok.path, bg: "#111111" },
+  { path: siTelegram.path, bg: "#26A5E4" },
+];
+---
+<html lang="es">
+  <head><meta charset="utf-8" /><title>og</title></head>
+  <body style="margin:0;background:#2d2f66">
+    <div class="relative h-[630px] w-[1200px] overflow-hidden bg-brand-900 text-white">
+      <!-- Fondo -->
+      <div class="absolute inset-0 opacity-40 [background-image:linear-gradient(rgb(255_255_255/.06)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.06)_1px,transparent_1px)] [background-size:48px_48px]"></div>
+      <div class="absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-brand-600/50 blur-3xl"></div>
+      <div class="absolute -bottom-32 right-[-60px] h-[460px] w-[460px] rounded-full bg-accent-500/40 blur-3xl"></div>
+
+      <!-- Texto -->
+      <div class="absolute left-[64px] top-[56px] w-[640px]">
+        <img src="/logo-white.svg" alt="Metri.chat" class="h-[52px] w-auto" />
+        <h1 class="mt-[34px] text-[62px] font-extrabold leading-[1.03] tracking-tight">
+          Convierte cada conversación en una <span class="text-accent-400">oportunidad de negocio</span>
+        </h1>
+        <p class="mt-[20px] text-[24px] leading-snug text-brand-200">WhatsApp, Instagram y Messenger en una sola plataforma, con bots de IA, CRM y campañas.</p>
+      </div>
+      <div class="absolute bottom-[52px] left-[64px] flex items-center gap-[14px]">
+        {tiles.map((t) => (
+          <span class="flex h-[58px] w-[58px] items-center justify-center rounded-[16px] text-white shadow-lg" style={`background:${t.bg}`}><svg viewBox="0 0 24 24" class="h-[30px] w-[30px]" fill="currentColor"><path d={t.path} /></svg></span>
+        ))}
+        <span class="ml-[10px] rounded-full bg-white/10 px-[18px] py-[10px] text-[20px] font-bold text-white ring-1 ring-white/20">metri.chat</span>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="absolute right-[78px] top-[58px] w-[318px] rotate-[4deg]">
+        <div class="absolute -right-[44px] -top-[24px] z-10 flex items-center gap-[8px] rounded-[16px] bg-white px-[12px] py-[9px] text-slate-900 shadow-2xl">
+          <span class="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-accent-100 text-accent-600"><Icon name="bot" class="h-[16px] w-[16px]" /></span>
+          <span class="text-[12px] leading-tight"><strong class="block text-[15px]">Bot 24/7</strong>responde al instante</span>
+        </div>
+        <div class="overflow-hidden rounded-[44px] border-[11px] border-slate-900 bg-white shadow-2xl shadow-black/40">
+          <div class="flex items-center gap-[12px] bg-brand-800 px-[18px] py-[14px] text-white">
+            <span class="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-accent-400 text-[18px] font-extrabold text-brand-900">S</span>
+            <div><p class="text-[17px] font-bold">Studio Aura</p><p class="text-[13px] text-brand-200">en línea</p></div>
+          </div>
+          <div class="flex h-[398px] flex-col gap-[12px] bg-brand-50 p-[16px] text-[16px] leading-snug text-slate-800">
+            <div class="max-w-[88%] rounded-[18px] rounded-bl-[4px] bg-white p-[12px] shadow-sm">Hola, ¿tienen cita para el sábado?</div>
+            <div class="ml-auto max-w-[88%] rounded-[18px] rounded-br-[4px] bg-brand-800 p-[12px] text-white">¡Sí! Tengo 10:00, 11:30 y 3:00 pm. ¿Cuál prefieres?</div>
+            <div class="max-w-[88%] rounded-[18px] rounded-bl-[4px] bg-white p-[12px] shadow-sm">11:30 por favor</div>
+            <div class="ml-auto max-w-[88%] rounded-[18px] rounded-br-[4px] bg-brand-800 p-[12px] text-white">Listo, quedó tu cita el sábado a las 11:30.</div>
+            <div class="mx-auto mt-auto flex items-center gap-[8px] rounded-full bg-emerald-100 px-[16px] py-[8px] text-[14px] font-bold text-emerald-700"><Icon name="check" class="h-[16px] w-[16px]" />Cita agendada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
