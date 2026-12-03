@@ -1,9 +1,11 @@
 // Ajustar antes de publicar.
+// WhatsApp: 3203191584 con indicativo de Colombia (+57).
+const WHATSAPP = "573203191584";
 export const SITE = {
   name: "Metri.chat",
-  demoUrl: "https://calendly.com/metrichat/demo",
-  loginUrl: "https://app.metri.chat",
-  whatsappUrl: "https://wa.me/0000000000",
+  demoUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero agendar una demostración de Metri.chat")}`,
+  loginUrl: "https://crm.metri.chat",
+  whatsappUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero información sobre Metri.chat")}`,
   email: "soporte@strategee.us",
 };
 
@@ -23,7 +25,7 @@ export const PRICING = {
   ],
   plans: [
     { id: "basico", name: "Básico", desc: "Para equipos pequeños que buscan funciones de IA básicas", credits: 3000, monthly: 25 },
-    { id: "avanzado", name: "Avanzado", desc: "Para equipos en desarrollo que buscan automatizar con IA", credits: 10000, monthly: 57 },
-    { id: "pro", name: "Pro", desc: "Para equipos consolidados que implementan IA avanzada", credits: 25000, monthly: 99, popular: true },
+    { id: "avanzado", name: "Avanzado", desc: "Para equipos en desarrollo que buscan automatizar con IA", credits: 10000, monthly: 57, perks: ["Soporte prioritario"] },
+    { id: "pro", name: "Pro", desc: "Para equipos consolidados que implementan IA avanzada", credits: 25000, monthly: 99, popular: true, perks: ["Implementación y acompañamiento incluidos", "Soporte prioritario"] },
   ],
 };

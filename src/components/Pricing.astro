@@ -22,7 +22,7 @@ const credits = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a
     <div class="mx-auto max-w-2xl text-center" data-reveal>
       <span class="tag">Precios</span>
       <h2 class="h2 mt-4">Elige tu plan. Un solo sistema de créditos para todo.</h2>
-      <p class="mt-4 text-slate-600">Precio por usuario al mes. Mientras más largo el período, menos pagas por mes. Todos los planes incluyen acompañamiento.</p>
+      <p class="mt-4 text-slate-600">Precio por usuario al mes. Mientras más largo el período, menos pagas por mes.</p>
     </div>
 
     <!-- Selector de período y moneda -->
@@ -72,7 +72,9 @@ const credits = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a
             </div>
           </div>
           <p class={`mt-4 flex gap-2 text-xs ${p.popular ? "text-brand-200" : "text-slate-500"}`}><Icon name="check" class={`h-4 w-4 shrink-0 ${p.popular ? "text-accent-400" : "text-accent-600"}`} />Un solo saldo de créditos para todas las funciones</p>
-          <p class={`mt-2 flex gap-2 text-xs ${p.popular ? "text-brand-200" : "text-slate-500"}`}><Icon name="check" class={`h-4 w-4 shrink-0 ${p.popular ? "text-accent-400" : "text-accent-600"}`} />Implementación y acompañamiento incluidos</p>
+          {(p.perks ?? []).map((perk: string) => (
+            <p class={`mt-2 flex gap-2 text-xs ${p.popular ? "text-brand-200" : "text-slate-500"}`}><Icon name="check" class={`h-4 w-4 shrink-0 ${p.popular ? "text-accent-400" : "text-accent-600"}`} />{perk}</p>
+          ))}
 
           <div class="mt-auto pt-8"><a href={SITE.demoUrl} class={`btn w-full ${p.popular ? "btn-accent" : "btn-outline !border-brand-800 !text-brand-900 hover:!bg-brand-50"}`}>Agendar demo</a></div>
         </article>
@@ -97,7 +99,7 @@ const credits = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a
     </div>
 
     <p class="mt-10 text-center text-sm text-slate-500" data-reveal>
-      Todos los planes incluyen SSL, backups diarios, soporte en español e implementación asistida.
+      Todos los planes incluyen SSL, backups diarios y soporte en español.
       <span data-cop-note hidden class="mt-1 block text-xs">Los valores en COP son una referencia calculada con un tipo de cambio aproximado.</span>
     </p>
   </div>
