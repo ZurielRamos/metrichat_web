@@ -40,6 +40,8 @@ const industries = [
   { id: "salud", href: "/industrias/salud/", il: "health", n: "Salud", d: "Confirmación y recordatorio de citas por WhatsApp y atención por bot fuera de horario.", f: ["Campañas", "Bots"] },
   { id: "educacion", href: "/industrias/universidades/", il: "education", n: "Educación", d: "Campañas de inscripción segmentadas y un bot que resuelve dudas del programa académico.", f: ["Campañas", "Bots", "Conversiones"] },
 ];
+// Los testimonios están ocultos hasta tener casos reales y autorizados. Poner en true para mostrarlos.
+const SHOW_TESTIMONIALS = false;
 const testimonials = [
   { q: "Metri.chat nos permitió centralizar toda la comunicación con nuestros clientes. La eficiencia de nuestro equipo aumentó un 40% en el primer trimestre.", n: "Carlos Mendoza", r: "Director de Operaciones", c: "SuperGiros" },
   { q: "La API es robusta y bien documentada. Integramos Metri.chat con nuestro ERP en menos de una semana.", n: "Andrea López", r: "CTO", c: "Grupo Financiero del Valle" },
@@ -299,7 +301,8 @@ const support = ["Diseña tu estrategia de comunicación y ventas", "Configura e
     </div>
   </section>
 
-  <!-- Testimonios -->
+  <!-- Testimonios (ocultos; activar con SHOW_TESTIMONIALS) -->
+  {SHOW_TESTIMONIALS && (
   <section class="section">
     <h2 class="h2 text-center" data-reveal>Empresas que confían en Metri.chat</h2>
     <div class="mt-14 grid gap-6 md:grid-cols-3">
@@ -318,6 +321,7 @@ const support = ["Diseña tu estrategia de comunicación y ventas", "Configura e
       ))}
     </div>
   </section>
+  )}
 
   <Pricing />
 
