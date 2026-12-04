@@ -6,7 +6,7 @@ export const SITE = {
   demoUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero agendar una demostración de Metri.chat")}`,
   loginUrl: "https://crm.metri.chat",
   whatsappUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero información sobre Metri.chat")}`,
-  email: "soporte@strategee.us",
+  email: "soporte@metri.chat",
 };
 
 // Precios por usuario. La base es el precio de 1 mes; los demás períodos aplican un factor.
