@@ -1,0 +1,132 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+import Icon from "../../components/Icon.astro";
+import { PRICING, SITE } from "../../config";
+
+const { periods, copPerUsd, defaultMonths } = PRICING;
+const plans = PRICING.plans.map((p) => ({
+  id: p.id,
+  name: p.name,
+  credits: p.credits,
+  prices: Object.fromEntries(periods.map((x) => [x.months, Math.round(p.monthly * x.factor * 100) / 100])),
+}));
+const data = JSON.stringify({ plans, rate: copPerUsd });
+const field = "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 transition focus:border-brand-800 focus:outline-none focus:ring-4 focus:ring-brand-100";
+---
+<ToolPage
+  slug="calculadora-precios"
+  name="Calculadora de precios de Metri.chat"
+  h="Calcula cuánto costaría Metri.chat para tu equipo"
+  hl="cuánto costaría"
+  sub="Elige un plan, el número de usuarios y el período de facturación. Verás el precio por usuario, el total a pagar y los créditos que tendrías cada mes."
+  steps={[
+    { t: "Elige tu plan", d: "Básico, Avanzado o Pro, según los créditos que necesite cada usuario." },
+    { t: "Indica usuarios y período", d: "Mientras más largo el período, menos pagas por usuario cada mes." },
+    { t: "Revisa el total", d: "Verás el pago por adelantado y cuánto ahorras frente al plan trimestral." },
+  ]}
+>
+  <div data-calc data-config={data} data-default={defaultMonths} class="grid items-start gap-10 md:grid-cols-[1.1fr_1fr]">
+    <div class="space-y-6">
+      <fieldset>
+        <legend class="mb-2 text-sm font-bold text-slate-800">Plan</legend>
+        <div class="grid gap-3 sm:grid-cols-3">
+          {plans.map((p, i) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="plan" value={p.id} checked={i === 1} class="peer sr-only" />
+              <span class="block rounded-2xl border-2 border-slate-200 bg-white p-4 text-center transition hover:border-brand-300 peer-checked:border-accent-400 peer-checked:bg-accent-50 peer-checked:shadow-lg peer-checked:shadow-accent-500/20 peer-focus-visible:ring-4 peer-focus-visible:ring-brand-100">
+                <strong class="block text-slate-900">{p.name}</strong>
+                <span class="mt-1 block text-xs text-slate-500">{new Intl.NumberFormat("es-CO").format(p.credits)} créditos</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div>
+        <label for="users" class="mb-2 block text-sm font-bold text-slate-800">Usuarios</label>
+        <div class="flex items-center gap-3">
+          <button type="button" data-minus aria-label="Quitar un usuario" class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 text-xl font-bold text-slate-700 transition hover:border-brand-800 hover:text-brand-800">−</button>
+          <input id="users" data-users type="number" min="1" max="999" value="5" inputmode="numeric" class={`${field} text-center text-lg font-extrabold`} />
+          <button type="button" data-plus aria-label="Añadir un usuario" class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 text-xl font-bold text-slate-700 transition hover:border-brand-800 hover:text-brand-800">+</button>
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block">
+          <span class="mb-2 block text-sm font-bold text-slate-800">Período de facturación</span>
+          <select data-period class={field}>
+            {periods.map((p) => <option value={p.months} selected={p.months === defaultMonths}>{p.label}{p.factor < 1 ? ` (-${Math.round((1 - p.factor) * 100)}%)` : ""}</option>)}
+          </select>
+        </label>
+        <label class="block">
+          <span class="mb-2 block text-sm font-bold text-slate-800">Moneda</span>
+          <select data-currency class={field}>
+            <option value="USD">USD</option>
+            <option value="COP">COP (referencia)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-gradient-to-b from-brand-800 to-brand-900 p-7 text-white shadow-2xl shadow-brand-800/30">
+      <p class="text-sm font-semibold text-brand-200">Pagas por adelantado</p>
+      <p class="mt-1 flex items-baseline gap-2"><span data-total class="text-5xl font-extrabold tracking-tight">—</span><span data-cur class="text-sm font-bold text-accent-300">USD</span></p>
+      <p data-total-note class="mt-1 text-sm text-brand-200"></p>
+
+      <dl class="mt-6 space-y-3 border-t border-white/15 pt-6 text-sm">
+        <div class="flex justify-between gap-4"><dt class="text-brand-200">Precio por usuario al mes</dt><dd data-unit class="font-bold"></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-brand-200">Equivale a (al mes)</dt><dd data-month class="font-bold"></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-brand-200">Créditos al mes</dt><dd data-credits class="font-bold"></dd></div>
+        <div data-save-row class="flex justify-between gap-4 rounded-xl bg-emerald-400/15 px-3 py-2 text-emerald-200"><dt>Ahorras vs. trimestral</dt><dd data-save class="font-extrabold"></dd></div>
+      </dl>
+
+      <a href={SITE.demoUrl} class="btn btn-accent mt-7 w-full">Agendar demo <Icon name="arrow" class="h-4 w-4" /></a>
+      <p data-cop-note hidden class="mt-3 text-xs text-brand-300">Los valores en COP son una referencia con un tipo de cambio aproximado.</p>
+    </div>
+  </div>
+</ToolPage>
+
+<script>
+  type Plan = { id: string; name: string; credits: number; prices: Record<string, number> };
+  const root = document.querySelector<HTMLElement>("[data-calc]")!;
+  const { plans, rate } = JSON.parse(root.dataset.config!) as { plans: Plan[]; rate: number };
+  const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const users = q<HTMLInputElement>("[data-users]");
+  const period = q<HTMLSelectElement>("[data-period]");
+  const currency = q<HTMLSelectElement>("[data-currency]");
+  const BASE = "3"; // período de referencia para calcular el ahorro
+
+  const money = (usd: number, cur: string) =>
+    new Intl.NumberFormat("es-CO", { maximumFractionDigits: cur === "USD" ? 2 : 0 }).format(cur === "USD" ? usd : Math.round(usd * rate));
+
+  const render = () => {
+    const plan = plans.find((p) => p.id === (root.querySelector<HTMLInputElement>('input[name="plan"]:checked')?.value ?? ""))!;
+    const n = Math.min(999, Math.max(1, Math.floor(Number(users.value) || 1)));
+    const months = period.value;
+    const cur = currency.value;
+    const unit = plan.prices[months];
+    const total = unit * n * Number(months);
+    const save = (plan.prices[BASE] - unit) * n * Number(months);
+    const sign = cur === "USD" ? "$" : "";
+
+    q("[data-total]").textContent = sign + money(total, cur);
+    q("[data-cur]").textContent = cur;
+    q("[data-total-note]").textContent = `${n} ${n === 1 ? "usuario" : "usuarios"} · ${period.selectedOptions[0].textContent!.replace(/\s*\(.*\)/, "")}`;
+    q("[data-unit]").textContent = `${sign}${money(unit, cur)} ${cur}`;
+    q("[data-month]").textContent = `${sign}${money(unit * n, cur)} ${cur}`;
+    q("[data-credits]").textContent = new Intl.NumberFormat("es-CO").format(plan.credits * n);
+    q("[data-save]").textContent = `${sign}${money(save, cur)} ${cur}`;
+    q("[data-save-row]").hidden = save <= 0;
+    q("[data-cop-note]").hidden = cur !== "COP";
+  };
+
+  const step = (d: number) => {
+    users.value = String(Math.min(999, Math.max(1, (Math.floor(Number(users.value)) || 1) + d)));
+    render();
+  };
+  q("[data-minus]").addEventListener("click", () => step(-1));
+  q("[data-plus]").addEventListener("click", () => step(1));
+  root.addEventListener("input", render);
+  root.addEventListener("change", render);
+  render();
+</script>

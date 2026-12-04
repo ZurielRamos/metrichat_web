@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Illustration from "../../components/Illustration.astro";
+import CtaPanel from "../../components/CtaPanel.astro";
+import ChannelCarousel from "../../components/ChannelCarousel.astro";
+import { RESOURCE_GROUPS } from "../../data/resources";
+
+const ILS: Record<string, string> = { "generador-enlace-whatsapp": "chat", "generador-qr-whatsapp": "form", "calculadora-precios": "report" };
+const tools = RESOURCE_GROUPS.flatMap((g) => g.items).filter((i) => i.href?.startsWith("/recursos/"));
+const dev = RESOURCE_GROUPS.flatMap((g) => g.items).filter((i) => !i.href?.startsWith("/recursos/"));
+---
+<Base title="Recursos | Metri.chat" description="Herramientas gratuitas y recursos para vender y atender mejor por WhatsApp: generador de enlaces, códigos QR y calculadora de precios.">
+  <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
+    <div class="pointer-events-none absolute -left-24 top-10 h-80 w-80 animate-blob rounded-full bg-brand-300/50 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-20 top-32 h-72 w-72 animate-blob rounded-full bg-accent-300/40 blur-3xl [animation-delay:-6s]"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(var(--color-brand-200)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
+    <div class="relative mx-auto max-w-6xl px-6 pb-20 pt-16 text-center md:pt-24">
+      <div data-reveal><ChannelCarousel /></div>
+      <span class="tag mt-4" data-reveal style="--d:60ms">Recursos</span>
+      <h1 class="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-slate-900 md:text-7xl" data-reveal style="--d:120ms">Herramientas <span class="text-gradient">gratuitas</span> para vender por WhatsApp</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600" data-reveal style="--d:200ms">Úsalas sin registrarte y sin dejar tus datos.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid gap-6 md:grid-cols-3">
+      {tools.map((t, i) => (
+        <a href={t.href} class="spot group rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-accent-400" data-reveal style={`--d:${i * 110}ms`}>
+          <div class="h-44 rounded-2xl bg-brand-50 p-3 transition group-hover:bg-accent-50"><Illustration name={ILS[t.href!.split("/")[2]]} /></div>
+          <h2 class="mt-5 flex items-center justify-between gap-2 text-xl font-bold text-slate-900">{t.name}<Icon name="arrow" class="h-4 w-4 shrink-0 text-brand-800 transition group-hover:translate-x-1" /></h2>
+          <p class="mt-2 text-sm text-slate-600">{t.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-slate-50">
+    <div class="section">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <span class="tag">Conoce Metri.chat</span>
+        <h2 class="h2 mt-4">Aprende y construye</h2>
+      </div>
+      <div class="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-3">
+        {dev.map((d, i) => d.href ? (
+          <a href={d.href} target={d.external ? "_blank" : undefined} rel={d.external ? "noopener" : undefined} class="spot group rounded-3xl bg-white p-6 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-accent-400" data-reveal style={`--d:${i * 100}ms`}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-800 text-white transition group-hover:scale-110 group-hover:bg-accent-400 group-hover:text-brand-900"><Icon name="plug" class="h-5 w-5" /></span>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">{d.name}</h3>
+            <p class="mt-1 text-sm text-slate-600">{d.desc}</p>
+          </a>
+        ) : (
+          <div class="rounded-3xl bg-white/60 p-6 ring-1 ring-slate-200" data-reveal style={`--d:${i * 100}ms`}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-200 text-slate-500"><Icon name="sparkle" class="h-5 w-5" /></span>
+            <h3 class="mt-4 flex flex-wrap items-center gap-2 text-lg font-bold text-slate-700">{d.name}<span class="rounded-full bg-accent-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-accent-600">Próximamente</span></h3>
+            <p class="mt-1 text-sm text-slate-500">{d.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaPanel title="¿Quieres ir más allá de un enlace?" text="Con Metri.chat atiendes, cualificas y das seguimiento a cada conversación. Te lo mostramos en 15 minutos." />
+</Base>

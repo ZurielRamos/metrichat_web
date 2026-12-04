@@ -1,0 +1,23 @@
+---
+import { COUNTRIES } from "../data/countries";
+const field = "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 transition placeholder:text-slate-400 focus:border-brand-800 focus:outline-none focus:ring-4 focus:ring-brand-100";
+---
+<div class="space-y-5">
+  <div class="grid gap-5 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+    <label class="block">
+      <span class="mb-1.5 block text-sm font-bold text-slate-800">País</span>
+      <select data-country class={field}>
+        {COUNTRIES.map((c) => <option value={c.code}>{c.name} +{c.code}</option>)}
+      </select>
+    </label>
+    <label class="block">
+      <span class="mb-1.5 block text-sm font-bold text-slate-800">Número de WhatsApp</span>
+      <input data-number type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="320 319 1584" class={field} />
+    </label>
+  </div>
+  <label class="block">
+    <span class="mb-1.5 block text-sm font-bold text-slate-800">Mensaje predefinido <span class="font-normal text-slate-500">(opcional)</span></span>
+    <textarea data-message rows="3" maxlength="500" placeholder="Hola, quiero más información sobre sus servicios" class={field}></textarea>
+  </label>
+  <p data-error hidden class="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">Escribe un número válido, solo con dígitos y sin el indicativo del país.</p>
+</div>

@@ -1,0 +1,81 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+import WhatsAppFields from "../../components/WhatsAppFields.astro";
+import Icon from "../../components/Icon.astro";
+---
+<ToolPage
+  slug="generador-enlace-whatsapp"
+  name="Generador de enlaces de WhatsApp"
+  h="Crea un enlace de WhatsApp con tu mensaje listo"
+  hl="enlace de WhatsApp"
+  sub="Genera un enlace para que tus clientes te escriban con un solo clic, con el mensaje ya redactado. Úsalo en tu web, tu bio de Instagram o tus anuncios."
+  steps={[
+    { t: "Escribe tu número", d: "Elige el país y escribe tu número de WhatsApp, sin el indicativo." },
+    { t: "Redacta el mensaje", d: "Opcional: deja un mensaje predefinido para que tus clientes solo tengan que enviarlo." },
+    { t: "Copia y comparte", d: "Copia el enlace y pégalo en tu web, tus redes, tus anuncios o tu firma de correo." },
+  ]}
+>
+  <div data-link-tool class="grid items-start gap-10 md:grid-cols-2">
+    <WhatsAppFields />
+    <div>
+      <p class="mb-1.5 text-sm font-bold text-slate-800">Tu enlace</p>
+      <div class="rounded-2xl bg-brand-50 p-5 ring-1 ring-brand-100">
+        <div class="flex min-h-[3.5rem] items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">
+          <span data-output class="break-all text-slate-400">Completa tu número para ver el enlace</span>
+        </div>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+          <button type="button" data-copy disabled class="btn btn-primary flex-1 disabled:cursor-not-allowed disabled:opacity-40"><Icon name="check" class="h-4 w-4" /><span data-copy-label>Copiar enlace</span></button>
+          <a data-open href="#" target="_blank" rel="noopener" aria-disabled="true" class="btn btn-outline pointer-events-none flex-1 opacity-40">Probar enlace <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">El enlace usa el formato oficial <code class="rounded bg-slate-100 px-1.5 py-0.5">wa.me</code> de WhatsApp. No guardamos tu número.</p>
+    </div>
+  </div>
+</ToolPage>
+
+<script>
+  import { buildWhatsAppLink } from "../../data/countries";
+
+  const root = document.querySelector<HTMLElement>("[data-link-tool]")!;
+  const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const country = q<HTMLSelectElement>("[data-country]");
+  const number = q<HTMLInputElement>("[data-number]");
+  const message = q<HTMLTextAreaElement>("[data-message]");
+  const error = q<HTMLElement>("[data-error]");
+  const output = q<HTMLElement>("[data-output]");
+  const copy = q<HTMLButtonElement>("[data-copy]");
+  const label = q<HTMLElement>("[data-copy-label]");
+  const open = q<HTMLAnchorElement>("[data-open]");
+  let link: string | null = null;
+
+  const render = () => {
+    link = buildWhatsAppLink(country.value, number.value, message.value);
+    const typed = number.value.trim().length > 0;
+    error.hidden = !(typed && !link);
+    output.textContent = link ?? "Completa tu número para ver el enlace";
+    output.classList.toggle("text-slate-400", !link);
+    copy.disabled = !link;
+    open.href = link ?? "#";
+    open.classList.toggle("pointer-events-none", !link);
+    open.classList.toggle("opacity-40", !link);
+    open.setAttribute("aria-disabled", String(!link));
+  };
+
+  [country, number, message].forEach((el) => el.addEventListener("input", render));
+
+  copy.addEventListener("click", async () => {
+    if (!link) return;
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = link;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    label.textContent = "¡Copiado!";
+    setTimeout(() => (label.textContent = "Copiar enlace"), 1800);
+  });
+</script>

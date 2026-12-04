@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import Illustration from "./Illustration.astro";
+import CtaPanel from "./CtaPanel.astro";
+import { RESOURCE_GROUPS } from "../data/resources";
+
+interface Props {
+  slug: string;
+  name: string;
+  h: string;
+  hl: string;
+  sub: string;
+  steps: { t: string; d: string }[];
+}
+const { slug, name, h, hl, sub, steps } = Astro.props;
+const [before, after] = h.split(hl);
+const ILS: Record<string, string> = { "generador-enlace-whatsapp": "chat", "generador-qr-whatsapp": "form", "calculadora-precios": "report" };
+const others = RESOURCE_GROUPS.flatMap((g) => g.items).filter((i) => i.href?.startsWith("/recursos/") && !i.href.includes(slug));
+---
+<Base title={`${name} gratis | Metri.chat`} description={sub}>
+  <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
+    <div class="pointer-events-none absolute -left-24 top-10 h-80 w-80 animate-blob rounded-full bg-brand-300/50 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-20 top-40 h-72 w-72 animate-blob rounded-full bg-accent-300/40 blur-3xl [animation-delay:-6s]"></div>
+    <div class="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(var(--color-brand-200)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
+    <div class="relative mx-auto max-w-6xl px-6 pb-20 pt-14 md:pt-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <nav class="flex items-center justify-center gap-2 text-xs font-semibold text-slate-500" aria-label="Ruta" data-reveal>
+          <a href="/recursos/" class="hover:text-brand-800">Recursos</a><span>/</span><span>Herramientas gratuitas</span>
+        </nav>
+        <span class="tag mt-5 inline-flex items-center gap-2" data-reveal style="--d:60ms"><Icon name="sparkle" class="h-3.5 w-3.5" />Gratis</span>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 md:text-6xl" data-reveal style="--d:120ms">{before}<span class="text-gradient">{hl}</span>{after}</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600" data-reveal style="--d:200ms">{sub}</p>
+      </div>
+      <div class="mx-auto mt-12 max-w-4xl rounded-[2rem] bg-white p-6 shadow-2xl shadow-brand-800/15 ring-1 ring-slate-200 md:p-10" data-reveal="zoom" style="--d:260ms">
+        <slot />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <span class="tag">Cómo usarlo</span>
+      <h2 class="h2 mt-4">Tres pasos y listo</h2>
+    </div>
+    <ol class="mt-14 grid gap-8 md:grid-cols-3">
+      {steps.map((s, i) => (
+        <li class="spot group rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-accent-300 hover:shadow-xl" data-reveal style={`--d:${i * 120}ms`}>
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent-400 text-lg font-extrabold text-brand-900 shadow-lg shadow-accent-500/30 transition group-hover:scale-110">{i + 1}</span>
+          <h3 class="mt-5 text-xl font-bold text-slate-900">{s.t}</h3>
+          <p class="mt-2 text-slate-600">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bg-slate-50">
+    <div class="section">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <span class="tag">Más herramientas</span>
+        <h2 class="h2 mt-4">Otras herramientas gratuitas</h2>
+      </div>
+      <div class="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
+        {others.map((o, i) => (
+          <a href={o.href} class="spot group rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-accent-400" data-reveal style={`--d:${i * 100}ms`}>
+            <div class="h-36 rounded-2xl bg-brand-50 p-2 transition group-hover:bg-accent-50"><Illustration name={ILS[o.href!.split("/")[2]]} /></div>
+            <h3 class="mt-4 flex items-center justify-between text-lg font-bold text-slate-900">{o.name}<Icon name="arrow" class="h-4 w-4 text-brand-800 transition group-hover:translate-x-1" /></h3>
+            <p class="mt-1 text-sm text-slate-600">{o.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaPanel title="¿Quieres automatizar lo que viene después del primer mensaje?" text="Con Metri.chat atiendes, cualificas y haces seguimiento a cada conversación. Te lo mostramos en 15 minutos." />
+</Base>
