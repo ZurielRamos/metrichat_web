@@ -1,0 +1,92 @@
+---
+import LegalLayout from "../components/LegalLayout.astro";
+import { LEGAL_INFO, DATA_DELETION_FORM_URL } from "../data/legal";
+---
+<LegalLayout title="Eliminación de Datos de Usuario" subtitle="Instrucciones para solicitar la eliminación de tus datos personales" description="Cómo solicitar la eliminación de tus datos personales de Metri.chat.">
+<section>
+  <h2 class="text-base font-semibold text-slate-900 mb-3">Tus derechos</h2>
+  <p>
+    De acuerdo con la legislación aplicable de protección de datos (incluyendo el GDPR y la Ley 1581 de 2012), tienes derecho a solicitar la eliminación completa de tus datos personales de nuestra plataforma. Este proceso es gratuito y será atendido en un plazo máximo de 30 días calendario.
+  </p>
+</section>
+
+<section>
+  <h2 class="text-base font-semibold text-slate-900 mb-3">¿Qué datos se eliminan?</h2>
+  <p class="mb-3">Al procesar tu solicitud de eliminación, se borrarán permanentemente:</p>
+  <ul class="list-disc pl-5 space-y-1">
+    <li>Información de perfil y cuenta (nombre, email, teléfono)</li>
+    <li>Historial de conversaciones donde seas el contacto</li>
+    <li>Datos de contacto almacenados en las bases de datos de la plataforma</li>
+    <li>Información recopilada a través de formularios</li>
+    <li>Datos de segmentación y etiquetas asociadas</li>
+    <li>Cualquier dato personal vinculado a tu identidad</li>
+  </ul>
+  <div class="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-800">
+    <p class="font-medium">Nota importante:</p>
+    <p class="mt-1">Algunos datos anonimizados pueden retenerse para fines estadísticos. Datos requeridos por obligaciones legales o regulatorias pueden conservarse durante el período exigido por la ley, pero no serán utilizados para ningún otro propósito.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="text-base font-semibold text-slate-900 mb-3">Opción 1: Solicitud por correo electrónico</h2>
+  <p>
+    Puedes enviar tu solicitud directamente a nuestro equipo de protección de datos:
+  </p>
+  <div class="mt-3 bg-brand-800/5 border border-brand-800/10 rounded-lg p-4 text-sm">
+    <p><strong>Destinatario:</strong> <a href={`mailto:${LEGAL_INFO.email}`} class="text-brand-800 hover:underline">{LEGAL_INFO.email}</a></p>
+    <p class="mt-1"><strong>Asunto:</strong> Solicitud de eliminación de datos personales</p>
+    <p class="mt-1"><strong>Incluir:</strong> Nombre completo, correo electrónico de la cuenta, número de teléfono registrado</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="text-base font-semibold text-slate-900 mb-3">Opción 2: Formulario de solicitud</h2>
+  <p class="mb-4">
+    Completa el formulario de solicitud para iniciar el proceso de eliminación de datos. Se abre en nuestra plataforma, donde registramos tu solicitud de forma segura.
+  </p>
+  <a href={DATA_DELETION_FORM_URL} target="_blank" rel="noopener" class="btn btn-primary">Abrir el formulario de solicitud</a>
+</section>
+
+<section>
+  <h2 class="text-base font-semibold text-slate-900 mb-3">Proceso de eliminación</h2>
+  <div class="space-y-4">
+    <div class="flex items-start gap-3">
+      <div class="h-7 w-7 rounded-full bg-brand-800/10 flex items-center justify-center text-xs font-bold text-brand-800 shrink-0">1</div>
+      <div>
+        <p class="font-medium text-slate-900 text-sm">Recepción de la solicitud</p>
+        <p class="text-sm text-slate-600">Verificamos tu identidad como titular de los datos</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="h-7 w-7 rounded-full bg-brand-800/10 flex items-center justify-center text-xs font-bold text-brand-800 shrink-0">2</div>
+      <div>
+        <p class="font-medium text-slate-900 text-sm">Confirmación</p>
+        <p class="text-sm text-slate-600">Te enviamos un correo confirmando que hemos recibido la solicitud</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="h-7 w-7 rounded-full bg-brand-800/10 flex items-center justify-center text-xs font-bold text-brand-800 shrink-0">3</div>
+      <div>
+        <p class="font-medium text-slate-900 text-sm">Procesamiento</p>
+        <p class="text-sm text-slate-600">Eliminamos todos tus datos personales de nuestros sistemas (máximo 30 días)</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="h-7 w-7 rounded-full bg-brand-800/10 flex items-center justify-center text-xs font-bold text-brand-800 shrink-0">4</div>
+      <div>
+        <p class="font-medium text-slate-900 text-sm">Notificación final</p>
+        <p class="text-sm text-slate-600">Te confirmamos por correo que la eliminación se ha completado</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="text-base font-semibold text-slate-900 mb-3">Contacto</h2>
+  <p>Para preguntas adicionales sobre la eliminación de datos:</p>
+  <div class="mt-3 bg-brand-800/5 border border-brand-800/10 rounded-lg p-4 text-sm">
+    <p><strong>Email:</strong> <a href={`mailto:${LEGAL_INFO.email}`} class="text-brand-800 hover:underline">{LEGAL_INFO.email}</a></p>
+    <p class="mt-1"><strong>Tiempo de respuesta:</strong> Máximo {LEGAL_INFO.responseTime}</p>
+  </div>
+</section>
+</LegalLayout>

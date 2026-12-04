@@ -182,3 +182,10 @@
 @keyframes il-snip { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-15deg); } }
 .il-snip2 { animation: il-snip2 1.8s ease-in-out infinite; }
 @keyframes il-snip2 { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(15deg); } }
+
+/* Documentos legales */
+.legal h2 { scroll-margin-top: 6rem; }
+.legal a:not(.btn) { color: var(--color-brand-800); font-weight: 500; }
+.legal a:not(.btn):hover { text-decoration: underline; }
+.legal ul > li::marker { color: var(--color-brand-800); }
+.legal .btn { color: #fff; }
