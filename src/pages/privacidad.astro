@@ -1,8 +1,9 @@
 ---
+import { LEGAL_SEO } from "../data/seo";
 import LegalLayout from "../components/LegalLayout.astro";
 import { LEGAL_INFO } from "../data/legal";
 ---
-<LegalLayout title="Política de Privacidad" subtitle="Última actualización: 2 de agosto de 2026" description="Cómo recopilamos, usamos y protegemos tus datos personales en Metri.chat, y cómo ejercer tus derechos.">
+<LegalLayout title="Política de Privacidad" subtitle="Última actualización: 2 de agosto de 2026" description={LEGAL_SEO.privacidad}>
 <section>
   <h2 class="text-base font-semibold text-slate-900 mb-3">1. Introducción</h2>
   <p>

@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "seo:check": "node --experimental-strip-types --no-warnings scripts/seo-check.mts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

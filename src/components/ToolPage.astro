@@ -4,6 +4,8 @@ import Icon from "./Icon.astro";
 import Illustration from "./Illustration.astro";
 import CtaPanel from "./CtaPanel.astro";
 import { RESOURCE_GROUPS } from "../data/resources";
+import { TOOL_SEO, withBrand } from "../data/seo";
+import { breadcrumb, webApplication } from "../lib/schema";
 
 interface Props {
   slug: string;
@@ -18,7 +20,7 @@ const [before, after] = h.split(hl);
 const ILS: Record<string, string> = { "generador-enlace-whatsapp": "chat", "generador-qr-whatsapp": "form", "calculadora-precios": "report" };
 const others = RESOURCE_GROUPS.flatMap((g) => g.items).filter((i) => i.href?.startsWith("/recursos/") && !i.href.includes(slug));
 ---
-<Base title={`${name} gratis | Metri.chat`} description={sub}>
+<Base title={withBrand(TOOL_SEO[slug].t)} description={TOOL_SEO[slug].d} jsonLd={[breadcrumb(Astro.site!, [["Recursos", "/recursos/"], [name, `/recursos/${slug}/`]]), webApplication(Astro.site!, `/recursos/${slug}/`, name, TOOL_SEO[slug].d)]}>
   <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
     <div class="pointer-events-none absolute -left-24 top-10 h-80 w-80 animate-blob rounded-full bg-brand-300/50 blur-3xl"></div>
     <div class="pointer-events-none absolute -right-20 top-40 h-72 w-72 animate-blob rounded-full bg-accent-300/40 blur-3xl [animation-delay:-6s]"></div>

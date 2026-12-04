@@ -1,8 +1,9 @@
 ---
+import { LEGAL_SEO } from "../data/seo";
 import LegalLayout from "../components/LegalLayout.astro";
 import { LEGAL_INFO, DATA_DELETION_FORM_URL } from "../data/legal";
 ---
-<LegalLayout title="Eliminación de Datos de Usuario" subtitle="Instrucciones para solicitar la eliminación de tus datos personales" description="Cómo solicitar la eliminación de tus datos personales de Metri.chat.">
+<LegalLayout title="Eliminación de Datos de Usuario" subtitle="Instrucciones para solicitar la eliminación de tus datos personales" description={LEGAL_SEO.eliminacion}>
 <section>
   <h2 class="text-base font-semibold text-slate-900 mb-3">Tus derechos</h2>
   <p>

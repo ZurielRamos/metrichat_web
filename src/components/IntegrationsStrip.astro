@@ -1,0 +1,40 @@
+---
+import {
+  siWhatsapp, siMessenger, siInstagram, siMeta, siGoogleads, siTiktok, siWoocommerce, siZapier,
+} from "simple-icons";
+
+// Logos oficiales (simple-icons) sobre un cuadro con el color de cada marca, igual que el
+// carrusel de canales. REST API y Webhooks son protocolos, no marcas: llevan un icono propio.
+type Item = { name: string; bg: string; path?: string; stroke?: string; soon?: boolean; wide?: boolean };
+
+const IG = "linear-gradient(45deg,#FEDA75 0%,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5 100%)";
+const MSN = "linear-gradient(135deg,#00B2FF,#006AFF 55%,#A334FA)";
+
+const items: Item[] = [
+  { name: "WhatsApp Business API", bg: "#25D366", path: siWhatsapp.path },
+  { name: "Messenger", bg: MSN, path: siMessenger.path },
+  { name: "Instagram DM", bg: IG, path: siInstagram.path },
+  { name: "Meta Ads (CAPI)", bg: "#0467DF", path: siMeta.path },
+  { name: "Google Ads", bg: "#4285F4", path: siGoogleads.path },
+  { name: "TikTok Ads", bg: "#111111", path: siTiktok.path },
+  { name: "WooCommerce", bg: "#96588A", path: siWoocommerce.path, wide: true },
+  { name: "REST API", bg: "#454898", stroke: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>' },
+  { name: "Webhooks", bg: "#5256ad", stroke: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>' },
+  { name: "Zapier", bg: "#FF4F00", path: siZapier.path, soon: true, wide: true },
+];
+---
+<div class="marquee mt-10" role="list" aria-label="Integraciones de Metri.chat">
+  <div class="marquee-track rev">
+    {[0, 1].map((k) => [...items, ...items].map((it) => (
+      <div role={k === 0 ? "listitem" : undefined} aria-hidden={k === 1 ? "true" : undefined} class={`group flex items-center gap-3 whitespace-nowrap rounded-2xl border border-slate-200 bg-white py-2.5 pl-2.5 pr-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent-400 hover:shadow-lg ${it.soon ? "opacity-70" : ""}`}>
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm transition duration-300 group-hover:scale-110" style={`background:${it.bg}`}>
+          {it.path
+            ? <svg viewBox="0 0 24 24" class={it.wide ? "h-9 w-9" : "h-6 w-6"} fill="currentColor" aria-hidden="true"><path d={it.path} /></svg>
+            : <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={it.stroke} />}
+        </span>
+        <span class="text-sm font-bold text-slate-800">{it.name}</span>
+        {it.soon && <span class="rounded-full bg-accent-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-accent-600">Próximamente</span>}
+      </div>
+    )))}
+  </div>
+</div>

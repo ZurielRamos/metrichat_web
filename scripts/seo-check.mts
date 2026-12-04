@@ -1,0 +1,22 @@
+import * as seo from "../src/data/seo.ts";
+import { ALL_INDUSTRIES } from "../src/data/industries.ts";
+import { FEATURE_PAGES } from "../src/data/features.ts";
+const bad: string[] = [];
+const chk = (id: string, t: string, d: string) => {
+  const full = t + seo.BRAND_SUFFIX;
+  if (full.length > 60) bad.push(`${id}: título ${full.length} > 60 «${full}»`);
+  if (d.length < 100 || d.length > 160) bad.push(`${id}: descripción ${d.length} fuera de 100-160`);
+};
+chk("home", seo.HOME_SEO.t, seo.HOME_SEO.d);
+for (const [k, v] of Object.entries(seo.HUB_SEO)) chk("hub/" + k, v.t, v.d);
+for (const [k, v] of Object.entries(seo.TOOL_SEO)) chk("tool/" + k, v.t, v.d);
+for (const [k, v] of Object.entries(seo.INDUSTRY_SEO)) chk("industria/" + k, v.t, v.d);
+for (const [k, v] of Object.entries(seo.FEATURE_SEO)) chk("producto/" + k, v.t, v.d);
+for (const [k, d] of Object.entries(seo.LEGAL_SEO)) if (d.length < 70 || d.length > 160) bad.push(`legal/${k}: ${d.length}`);
+for (const i of ALL_INDUSTRIES) if (!seo.INDUSTRY_SEO[i.slug]) bad.push("falta SEO de industria " + i.slug);
+for (const f of FEATURE_PAGES) if (!seo.FEATURE_SEO[f.slug]) bad.push("falta SEO de función " + f.slug);
+const titles = [seo.HOME_SEO.t, ...Object.values(seo.HUB_SEO).map(x=>x.t), ...Object.values(seo.TOOL_SEO).map(x=>x.t), ...Object.values(seo.INDUSTRY_SEO).map(x=>x.t), ...Object.values(seo.FEATURE_SEO).map(x=>x.t)];
+const dup = titles.filter((t, i) => titles.indexOf(t) !== i);
+if (dup.length) bad.push("títulos duplicados: " + dup.join(" | "));
+console.log(bad.length ? "PROBLEMAS:\n" + bad.join("\n") : `OK: ${titles.length} títulos y descripciones dentro de límites, sin duplicados, cubren ${ALL_INDUSTRIES.length} industrias y ${FEATURE_PAGES.length} funciones`);
+process.exit(bad.length ? 1 : 0);

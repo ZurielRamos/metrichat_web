@@ -7,6 +7,8 @@ import { SITE } from "../config";
 import { PRODUCT } from "../data/product";
 import { FEATURE_PAGES } from "../data/features";
 import { ALL_INDUSTRIES } from "../data/industries";
+import { FEATURE_SEO, withBrand } from "../data/seo";
+import { breadcrumb, faqPage } from "../lib/schema";
 
 const { feature } = Astro.props;
 const flat = PRODUCT.flatMap((g) => g.items.map((i) => ({ ...i, group: g })));
@@ -22,7 +24,7 @@ const related = [...group.items.filter((i) => i.slug !== feature.slug), ...flat.
 const ilOf = (slug: string) => FEATURE_PAGES.find((f) => f.slug === slug)!.il;
 const industries = feature.industries.map((s: string) => ALL_INDUSTRIES.find((i) => i.slug === s)!).filter(Boolean);
 ---
-<Base title={`${meta.name}: ${feature.h} | Metri.chat`} description={feature.sub}>
+<Base title={withBrand(FEATURE_SEO[feature.slug].t)} description={FEATURE_SEO[feature.slug].d} jsonLd={[breadcrumb(Astro.site!, [["Producto", "/producto/"], [meta.name, `/producto/${feature.slug}/`]]), faqPage(feature.faq)]}>
   <!-- Hero -->
   <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
     <div class="pointer-events-none absolute -left-24 top-10 h-80 w-80 animate-blob rounded-full bg-brand-300/50 blur-3xl"></div>

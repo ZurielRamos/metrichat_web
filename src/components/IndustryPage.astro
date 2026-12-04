@@ -5,6 +5,8 @@ import Illustration from "./Illustration.astro";
 import CtaPanel from "./CtaPanel.astro";
 import { SITE } from "../config";
 import { CATEGORIES, FEATURES } from "../data/industries";
+import { INDUSTRY_SEO, withBrand } from "../data/seo";
+import { breadcrumb } from "../lib/schema";
 
 const { item } = Astro.props;
 const cat = item.cat;
@@ -16,7 +18,7 @@ const steps = [
   { il: "growth", t: "Operación y mejora", d: "Te acompañamos cada semana: ajustamos mensajes, entrenamos al bot y escalamos lo que funciona." },
 ];
 ---
-<Base title={`${item.name}: ${item.h} | Metri.chat`} description={item.sub}>
+<Base title={withBrand(INDUSTRY_SEO[item.slug].t)} description={INDUSTRY_SEO[item.slug].d} jsonLd={[breadcrumb(Astro.site!, [["Industrias", "/industrias/"], [item.name, `/industrias/${item.slug}/`]])]}>
   <!-- Hero -->
   <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
     <div class="pointer-events-none absolute -left-24 top-10 h-80 w-80 animate-blob rounded-full bg-brand-300/50 blur-3xl"></div>

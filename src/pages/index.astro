@@ -5,6 +5,11 @@ import InboxMockup from "../components/InboxMockup.astro";
 import ChannelCarousel from "../components/ChannelCarousel.astro";
 import Illustration from "../components/Illustration.astro";
 import Pricing from "../components/Pricing.astro";
+import IntegrationsStrip from "../components/IntegrationsStrip.astro";
+import FaqSection from "../components/FaqSection.astro";
+import { HOME_SEO, withBrand } from "../data/seo";
+import { HOME_FAQ } from "../data/faq";
+import { organization, website, softwareApplication, faqPage } from "../lib/schema";
 import { SITE } from "../config";
 
 const trust = ["WhatsApp Business API oficial", "10M+ mensajes/mes", "Acompañamiento dedicado"];
@@ -47,10 +52,9 @@ const testimonials = [
   { q: "La API es robusta y bien documentada. Integramos Metri.chat con nuestro ERP en menos de una semana.", n: "Andrea López", r: "CTO", c: "Grupo Financiero del Valle" },
   { q: "El soporte es excepcional. Siempre tienen respuestas rápidas y soluciones a medida.", n: "Roberto Sánchez", r: "Gerente de Tecnología", c: "Redes & Servicios" },
 ];
-const integrations = ["WhatsApp Business API", "Messenger", "Instagram DM", "Meta Ads (CAPI)", "Google Ads", "TikTok Ads", "WooCommerce", "REST API", "Webhooks", "Zapier (próximamente)"];
 const support = ["Diseña tu estrategia de comunicación y ventas", "Configura e implementa toda la plataforma por ti", "Entrena y optimiza los bots con datos reales", "Lanza y ajusta campañas según resultados", "Te acompaña cada semana con revisiones y mejoras"];
 ---
-<Base>
+<Base title={withBrand(HOME_SEO.t)} description={HOME_SEO.d} jsonLd={[organization(Astro.site!), website(Astro.site!), softwareApplication(Astro.site!), faqPage(HOME_FAQ)]}>
   <!-- Hero -->
   <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
     <div class="pointer-events-none absolute -left-24 top-10 h-80 w-80 animate-blob rounded-full bg-brand-300/50 blur-3xl"></div>
@@ -329,13 +333,7 @@ const support = ["Diseña tu estrategia de comunicación y ventas", "Configura e
   <section class="py-20 text-center">
     <h2 class="h2 px-6" data-reveal>Se conecta con tu ecosistema</h2>
     <p class="mx-auto mt-4 max-w-xl px-6 text-slate-600" data-reveal>Integraciones nativas y API abierta para conectar cualquier sistema.</p>
-    <div class="marquee mt-10">
-      <div class="marquee-track rev">
-        {[0, 1].map((k) => integrations.concat(integrations).map((i) => (
-          <span aria-hidden={k === 1 ? "true" : undefined} class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-accent-400 hover:text-accent-600">{i}</span>
-        )))}
-      </div>
-    </div>
+    <IntegrationsStrip />
   </section>
 
   <!-- Diferenciador -->
@@ -353,6 +351,8 @@ const support = ["Diseña tu estrategia de comunicación y ventas", "Configura e
       </ul>
     </div>
   </section>
+
+  <FaqSection />
 
   <!-- CTA final -->
   <section class="px-6 py-20">
