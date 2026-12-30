@@ -20,9 +20,17 @@ export interface Plan {
   isPopular: boolean;
 }
 
+export interface CreditPackage {
+  name: string;
+  credits: number;
+  priceUsd: number;
+}
+
 export interface Pricing {
   periods: Period[];
   plans: Plan[];
+  /** Paquetes de créditos adicionales que se compran desde la app. */
+  packages: CreditPackage[];
   copPerUsd: number;
   /** De dónde salieron los datos al construir. */
   source: "api" | "config";
@@ -53,6 +61,9 @@ export function fromApi(data: any, fallbackRate = 3500): Omit<Pricing, "source">
       extraUserPriceUsd: Number(p.extraUserPriceUsd),
       isPopular: !!p.isPopular,
     })),
+    packages: Array.isArray(data.packages)
+      ? data.packages.map((p: any) => ({ name: String(p.name), credits: Number(p.credits), priceUsd: Number(p.priceUsd) })).filter((p: CreditPackage) => p.credits > 0)
+      : [],
     copPerUsd: Number(data.rate?.copPerUsd) > 0 ? Number(data.rate.copPerUsd) : fallbackRate,
   };
 }

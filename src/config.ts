@@ -38,4 +38,10 @@ export const PRICING = {
     { key: "avanzado", name: "Avanzado", description: "Para equipos en desarrollo que buscan automatizar con IA", priceUsd: 57, creditsPerMonth: 10000, maxUsers: 5, extraUserPriceUsd: 10, isPopular: false, perks: ["Soporte prioritario"] },
     { key: "pro", name: "Pro", description: "Para equipos consolidados que implementan IA avanzada", priceUsd: 99, creditsPerMonth: 25000, maxUsers: 10, extraUserPriceUsd: 10, isPopular: true, perks: ["Implementación y acompañamiento incluidos", "Soporte prioritario"] },
   ],
+  // Paquetes de créditos adicionales (respaldo; los reales salen de Configuración → Créditos).
+  packages: [
+    { name: "1.000 créditos", credits: 1000, priceUsd: 12 },
+    { name: "5.000 créditos", credits: 5000, priceUsd: 50 },
+    { name: "15.000 créditos", credits: 15000, priceUsd: 135 },
+  ],
 };
