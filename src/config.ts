@@ -5,10 +5,19 @@ export const SITE = {
   name: "Metri.chat",
   demoUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero agendar una demostración de Metri.chat")}`,
   loginUrl: "https://crm.metri.chat",
-  // Registro con prueba gratis (vive en la aplicación). Los utm_* le dicen de dónde llegó la persona.
-  signupUrl: "https://crm.metri.chat/register?utm_source=metri.chat&utm_medium=web&utm_campaign=header",
+  // Registro con prueba gratis: el formulario vive en este sitio (/registro) y usa la API de la app.
+  signupUrl: "/registro",
   whatsappUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero información sobre Metri.chat")}`,
   email: "soporte@metri.chat",
+};
+
+// Aplicación y API que usa el registro. PUBLIC_API_URL / PUBLIC_APP_URL permiten probar contra otro entorno.
+export const APP = {
+  url: (import.meta.env.PUBLIC_APP_URL || "https://crm.metri.chat").replace(/\/$/, ""),
+  apiUrl: (import.meta.env.PUBLIC_API_URL || "https://crm.metri.chat/api").replace(/\/$/, ""),
+  // Cliente OAuth de Google de la app. www.metri.chat debe estar en sus "Orígenes de JavaScript autorizados".
+  googleClientId: import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || "184434314249-50qqpe7sqj1a2qtn319git947v0ohi8u.apps.googleusercontent.com",
+  salesWhatsapp: WHATSAPP,
 };
 
 // Precios por usuario. La base es el precio de 1 mes; los demás períodos aplican un factor.
