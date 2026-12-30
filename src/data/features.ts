@@ -260,7 +260,7 @@ export const FEATURE_PAGES: Feature[] = [
     ],
     includes: ["Equipos y agentes", "Asignación manual", "Roles por usuario", "Bandeja por equipo", "Etiquetas y filtros", "Invitaciones por email"],
     faq: [
-      { q: "¿Cuántos agentes puedo tener?", a: "Depende de tu plan: los precios son por usuario." },
+      { q: "¿Cuántos agentes puedo tener?", a: "Depende de tu plan: cada plan incluye un número de usuarios y puedes sumar usuarios adicionales." },
       { q: "¿Puedo tener equipos distintos por área?", a: "Sí, por ejemplo ventas, soporte o cobranza." },
       { q: "¿Cada agente ve todos los chats?", a: "No. Cada uno ve lo que le corresponde según su equipo y permisos." },
     ],

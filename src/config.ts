@@ -20,23 +20,22 @@ export const APP = {
   salesWhatsapp: WHATSAPP,
 };
 
-// Precios por usuario. La base es el precio de 1 mes; los demás períodos aplican un factor.
-// Factor = 1 - descuento. El de 6 meses (0.8) deja el Básico en $20, igual que Kommo, y los
-// factores de 9, 12 y 24 meses conservan la misma escala relativa de Kommo.
+// Precios de respaldo: el sitio toma los reales de la configuración de planes del admin
+// (Admin → Configuración → Planes) vía la API pública. Estos valores solo se usan si la API no
+// responde al construir el sitio. Precio por cuenta en USD al mes; los períodos largos aplican
+// el descuento indicado.
 export const PRICING = {
-  // Referencia para mostrar COP. Ajustar al tipo de cambio real o a la moneda de facturación.
-  copPerUsd: 3513.4,
-  // Período seleccionado al cargar la página.
-  defaultMonths: 6,
+  // Referencia para mostrar COP si la API no trae la tasa del día.
+  copPerUsd: 3500,
   periods: [
-    { months: 3, label: "3 meses", factor: 0.9 }, // trimestral (supuesto: 10%)
-    { months: 6, label: "6 meses", factor: 0.8 },
-    { months: 9, label: "9 meses", factor: 0.712 },
-    { months: 12, label: "1 año", factor: 0.668 },
-  ],
+    { id: "monthly", label: "Mensual", months: 1, discountPercent: 0 },
+    { id: "quarterly", label: "Trimestral", months: 3, discountPercent: 10 },
+    { id: "semiannual", label: "Semestral", months: 6, discountPercent: 20 },
+    { id: "annual", label: "Anual", months: 12, discountPercent: 33 },
+  ] as { id: "monthly" | "quarterly" | "semiannual" | "annual"; label: string; months: number; discountPercent: number }[],
   plans: [
-    { id: "basico", name: "Básico", desc: "Para equipos pequeños que buscan funciones de IA básicas", credits: 3000, monthly: 25 },
-    { id: "avanzado", name: "Avanzado", desc: "Para equipos en desarrollo que buscan automatizar con IA", credits: 10000, monthly: 57, perks: ["Soporte prioritario"] },
-    { id: "pro", name: "Pro", desc: "Para equipos consolidados que implementan IA avanzada", credits: 25000, monthly: 99, popular: true, perks: ["Implementación y acompañamiento incluidos", "Soporte prioritario"] },
+    { key: "basico", name: "Básico", description: "Para equipos pequeños que buscan funciones de IA básicas", priceUsd: 25, creditsPerMonth: 3000, maxUsers: 2, extraUserPriceUsd: 10, isPopular: false, perks: [] as string[] },
+    { key: "avanzado", name: "Avanzado", description: "Para equipos en desarrollo que buscan automatizar con IA", priceUsd: 57, creditsPerMonth: 10000, maxUsers: 5, extraUserPriceUsd: 10, isPopular: false, perks: ["Soporte prioritario"] },
+    { key: "pro", name: "Pro", description: "Para equipos consolidados que implementan IA avanzada", priceUsd: 99, creditsPerMonth: 25000, maxUsers: 10, extraUserPriceUsd: 10, isPopular: true, perks: ["Implementación y acompañamiento incluidos", "Soporte prioritario"] },
   ],
 };

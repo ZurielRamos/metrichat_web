@@ -3,7 +3,8 @@ import { PRODUCT } from "../data/product";
 import { CATEGORIES } from "../data/industries";
 import { FEATURE_SEO, INDUSTRY_SEO, TOOL_SEO } from "../data/seo";
 import { RESOURCE_GROUPS } from "../data/resources";
-import { PRICING, SITE } from "../config";
+import { SITE } from "../config";
+import { PRICES, quote } from "../lib/pricing";
 import { LEGAL_LINKS } from "../data/legal";
 
 // /llms.txt: resumen del sitio en Markdown para asistentes de IA. Se genera con los mismos datos
@@ -12,9 +13,9 @@ export const GET: APIRoute = ({ site }) => {
   const u = (path: string) => new URL(path, site).toString();
   const money = (n: number) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(n);
 
-  const plans = PRICING.plans.map((p) => {
-    const prices = PRICING.periods.map((x) => `${x.label}: USD ${money(Math.round(p.monthly * x.factor * 100) / 100)}`).join("; ");
-    return `- ${p.name}: ${new Intl.NumberFormat("es-CO").format(p.credits)} créditos por usuario al mes. Precio por usuario al mes (${prices}).`;
+  const plans = PRICES.plans.map((p) => {
+    const prices = PRICES.periods.map((x) => `${x.label}: USD ${money(quote(p, x).perMonth)} al mes`).join("; ");
+    return `- ${p.name}: incluye ${p.maxUsers} usuarios y ${new Intl.NumberFormat("es-CO").format(p.creditsPerMonth)} créditos al mes; usuario adicional USD ${money(p.extraUserPriceUsd)} al mes. Precio por cuenta (${prices}).`;
   });
 
   const lines: string[] = [
@@ -34,7 +35,7 @@ export const GET: APIRoute = ({ site }) => {
       .map((i) => `- [${i.name}](${u(i.href!)}): ${TOOL_SEO[i.href!.split("/")[2]].d}`),
     "",
     "## Precios",
-    "Los planes se cobran por usuario y por adelantado, según el período elegido. Hay además un plan Empresarial a la medida.",
+    "Los planes se cobran por cuenta y por adelantado según el período (mensual, trimestral, semestral o anual), con usuarios incluidos y usuarios adicionales opcionales. Hay una prueba gratis de 7 días y un plan Empresarial a la medida.",
     ...plans,
     `- Detalle y calculadora: ${u("/#precios")} y ${u("/recursos/calculadora-precios/")}`,
     "",

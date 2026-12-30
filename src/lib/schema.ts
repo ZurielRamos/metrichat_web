@@ -1,5 +1,6 @@
 // Constructores de datos estructurados (schema.org / JSON-LD). Todo sale de datos reales del sitio.
-import { SITE, PRICING } from "../config";
+import { SITE } from "../config";
+import { PRICES } from "./pricing";
 
 type Node = Record<string, unknown>;
 
@@ -36,9 +37,8 @@ export function website(site: URL): Node {
   };
 }
 
-// Precio más bajo al que se puede comprar hoy cada plan: el del período más corto (3 meses).
+// Precio mensual de cada plan (pago mes a mes), por cuenta.
 export function softwareApplication(site: URL): Node {
-  const p0 = PRICING.periods[0];
   return {
     "@type": "SoftwareApplication",
     "@id": `${site.origin}/#software`,
@@ -49,27 +49,23 @@ export function softwareApplication(site: URL): Node {
     inLanguage: "es",
     description: "CRM con WhatsApp, Instagram y Messenger, bots con IA, campañas masivas y atribución de conversiones.",
     publisher: { "@id": orgId(site) },
-    offers: PRICING.plans.map((p) => {
-      const price = Math.round(p.monthly * p0.factor * 100) / 100;
-      return {
-        "@type": "Offer",
-        name: `Plan ${p.name}`,
-        url: `${site.origin}/#precios`,
-        price: String(price),
+    offers: PRICES.plans.map((p) => ({
+      "@type": "Offer",
+      name: `Plan ${p.name}`,
+      url: `${site.origin}/#precios`,
+      price: String(p.priceUsd),
+      priceCurrency: "USD",
+      description: `Precio por cuenta al mes. Incluye ${p.maxUsers} usuarios y ${new Intl.NumberFormat("es-CO").format(p.creditsPerMonth)} créditos al mes.`,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: p.priceUsd,
         priceCurrency: "USD",
-        description: `Precio por usuario al mes con facturación de ${p0.months} meses. ${new Intl.NumberFormat("es-CO").format(p.credits)} créditos por usuario al mes.`,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price,
-          priceCurrency: "USD",
-          unitText: "usuario/mes",
-          billingDuration: { "@type": "QuantitativeValue", value: p0.months, unitCode: "MON" },
-        },
-      };
-    }),
+        unitText: "cuenta/mes",
+        billingDuration: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+      },
+    })),
   };
 }
-
 export function webApplication(site: URL, path: string, name: string, description: string): Node {
   return {
     "@type": "WebApplication",

@@ -1,12 +1,11 @@
-import { PRICING } from "../config";
+import { PRICES, quote } from "../lib/pricing";
 
 // Preguntas del home. Cada respuesta se apoya en algo documentado del producto o de los precios.
 // Pendiente de definir antes de añadir: qué consume un crédito, tarifas de Meta, plazo de implementación.
 const fmt = (n: number) => new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 }).format(n);
-const lowest = PRICING.plans.map((p) => {
-  const best = Math.min(...PRICING.periods.map((x) => p.monthly * x.factor));
-  return { name: p.name, price: fmt(Math.round(best * 100) / 100) };
-});
+const annual = PRICES.periods.find((x) => x.id === "annual") ?? PRICES.periods[PRICES.periods.length - 1];
+const lowest = PRICES.plans.map((p) => `el ${p.name} (${p.maxUsers} usuarios) desde USD ${fmt(quote(p, annual).perMonth)}`);
+const lowestText = lowest.length > 1 ? `${lowest.slice(0, -1).join(", ")} y ${lowest[lowest.length - 1]}` : lowest[0] ?? "";
 
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
@@ -23,7 +22,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "¿Cuánto cuesta Metri.chat?",
-    a: `El precio es por usuario al mes y baja con los períodos más largos. Con pago anual, el plan ${lowest[0].name} cuesta desde USD ${lowest[0].price}, el ${lowest[1].name} desde USD ${lowest[1].price} y el ${lowest[2].name} desde USD ${lowest[2].price} por usuario al mes. El pago es por adelantado según el período elegido. También hay un plan Empresarial a la medida.`,
+    a: `El precio es por cuenta al mes e incluye un número de usuarios; puedes sumar usuarios adicionales. Con pago anual, ${lowestText} al mes. Puedes pagar mensual, trimestral, semestral o anual, y los períodos largos tienen descuento. También hay un plan Empresarial a la medida.`,
   },
   {
     q: "¿Puedo enviar campañas masivas por WhatsApp?",

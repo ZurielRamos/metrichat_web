@@ -36,7 +36,7 @@ export const TOOL_SEO: Record<string, Seo> = {
   ),
   "calculadora-precios": S(
     "Calculadora de precios de CRM con WhatsApp",
-    "Calcula cuánto costaría Metri.chat según plan, usuarios y período de facturación: precio por usuario, total a pagar y créditos incluidos.",
+    "Calcula cuánto costaría Metri.chat según plan, usuarios y período de pago: total a pagar, equivalente mensual, usuarios adicionales y créditos incluidos.",
   ),
 };
 
