@@ -5,6 +5,8 @@ export const SITE = {
   name: "Metri.chat",
   demoUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero agendar una demostración de Metri.chat")}`,
   loginUrl: "https://crm.metri.chat",
+  // Registro con prueba gratis (vive en la aplicación). Los utm_* le dicen de dónde llegó la persona.
+  signupUrl: "https://crm.metri.chat/register?utm_source=metri.chat&utm_medium=web&utm_campaign=header",
   whatsappUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero información sobre Metri.chat")}`,
   email: "soporte@metri.chat",
 };

@@ -13,7 +13,7 @@ const first = CATEGORIES[0];
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
     <a href="/" aria-label="Metri.chat inicio"><img src="/logo.svg" alt="Metri.chat" class="h-8 w-auto" width="149" height="32" /></a>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Principal">
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Principal">
       <!-- Megamenú de producto -->
       <div class="group flex h-16 items-center" data-mega>
         <a href="/producto/" class="flex items-center gap-1 text-sm font-medium text-slate-600 group-hover:text-brand-800 group-focus-within:text-brand-800" aria-haspopup="true">
@@ -167,13 +167,15 @@ const first = CATEGORIES[0];
       <a href="/#precios" class={link}>Precios</a>
     </nav>
 
-    <div class="hidden items-center gap-3 md:flex">
-      <a href={SITE.loginUrl} class="text-sm font-semibold text-slate-700 hover:text-brand-800">Iniciar sesión</a>
-      <a href={SITE.demoUrl} class="btn btn-primary !py-2">Agendar demo <Icon name="arrow" class="h-4 w-4" /></a>
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href={SITE.demoUrl} class="btn btn-outline !hidden !py-2 xl:!inline-flex">Agenda una demo</a>
+      <a href={SITE.signupUrl} class="btn btn-accent !py-2">Inicia gratis <Icon name="arrow" class="h-4 w-4" /></a>
+      <span class="hidden h-5 w-px bg-slate-300 xl:block" aria-hidden="true"></span>
+      <a href={SITE.loginUrl} class="text-sm font-semibold text-slate-700 hover:text-brand-800">Acceder</a>
     </div>
 
     <!-- Menú móvil -->
-    <details class="group relative md:hidden">
+    <details class="group relative lg:hidden">
       <summary class="flex cursor-pointer list-none items-center rounded-lg p-2 text-slate-700" aria-label="Abrir menú"><Icon name="menu" /></summary>
       <div class="absolute right-0 top-12 max-h-[80vh] w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
         <details class="rounded-lg">
@@ -211,8 +213,9 @@ const first = CATEGORIES[0];
           </div>
         </details>
         <a href="/#precios" class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-brand-50">Precios</a>
-        <a href={SITE.loginUrl} class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-brand-50">Iniciar sesión</a>
-        <a href={SITE.demoUrl} class="btn btn-primary mt-2 w-full">Agendar demo</a>
+        <a href={SITE.loginUrl} class="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-brand-50">Acceder</a>
+        <a href={SITE.signupUrl} class="btn btn-accent mt-2 w-full">Inicia gratis</a>
+        <a href={SITE.demoUrl} class="btn btn-outline mt-2 w-full">Agenda una demo</a>
       </div>
     </details>
   </div>
